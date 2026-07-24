@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    overflow-y:auto;
+}
+
+body{
+    background:#111;
+    color:#fff;
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+/* Main Container */
+
+.container{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    background:#1c1c1c;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+
+/* Left Section */
+
+.left{
+    width:50%;
+    background:linear-gradient(135deg,#ff4d6d,#ff0055);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    color:white;
+}
+
+.left h1{
+    font-size:58px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.left p{
+    text-align:center;
+    font-size:24px;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.left img{
+    width:100%;
+    max-width:430px;
+    border-radius:20px;
+}
+
+/* Right Section */
+
+.right{
+    width:50%;
+    padding:50px;
+    background:#181818;
+}
+
+.right h2{
+    font-size:56px;
+    margin-bottom:35px;
+}
+
+.right p{
+    margin-bottom:18px;
+    font-size:18px;
+}
+
+.right label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.right input{
+    width:100%;
+    padding:16px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#2d2d2d;
+    color:white;
+    font-size:17px;
+    margin-top:8px;
+}
+
+.right input:focus{
+    border:2px solid #ff4d6d;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d6d;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    margin-top:20px;
+}
+
+button:hover{
+    background:white;
+    color:black;
+}
+
+/* Links */
+
+a{
+    color:#ff4d6d;
+    text-decoration:none;
+    font-weight:600;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+/* Django Error List */
+
+.errorlist{
+    color:#ff7070;
+    list-style:none;
+    margin:8px 0;
+    font-size:15px;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .left{
+        padding:30px;
+    }
+
+    .left h1{
+        font-size:42px;
+    }
+
+    .left p{
+        font-size:18px;
+    }
+
+    .right{
+        padding:30px;
+    }
+
+    .right h2{
+        font-size:36px;
+    }
+}
+
+@media(max-width:600px){
+
+    body{
+        padding:15px;
+    }
+
+    .left h1{
+        font-size:32px;
+    }
+
+    .right h2{
+        font-size:28px;
+    }
+
+    .right{
+        padding:20px;
+    }
+
+    .left img{
+        max-width:280px;
+    }
+
+    button{
+        font-size:18px;
+    }
+}

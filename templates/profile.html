@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile | AthleteLog</title>
+
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+<i class="fa-solid fa-dumbbell"></i>
+AthleteLog
+</div>
+
+<ul>
+
+<li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+
+<li><a href="{% url 'logout' %}">Logout</a></li>
+
+</ul>
+
+</nav>
+
+
+<div class="profile-box">
+
+<h1>My Profile</h1>
+
+<img src="{{ request.user.profile.image.url }}"
+class="profile-img">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="input-box">
+
+<label>Username</label>
+
+{{ u_form.username }}
+
+</div>
+
+<div class="input-box">
+
+<label>Email</label>
+
+{{ u_form.email }}
+
+</div>
+
+<div class="input-box">
+
+<label>Profile Picture</label>
+
+{{ p_form.image }}
+
+</div>
+
+<hr style="margin:30px 0; border:1px solid #333;">
+
+<h2>Daily Goals</h2>
+
+<div class="input-box">
+
+<label>Calories Goal</label>
+
+{{ p_form.calorie_goal }}
+
+</div>
+
+<div class="input-box">
+
+<label>Water Goal (L)</label>
+
+{{ p_form.water_goal }}
+
+</div>
+
+<div class="input-box">
+
+<label>Sleep Goal (Hours)</label>
+
+{{ p_form.sleep_goal }}
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Profile
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

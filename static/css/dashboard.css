@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0d0d0d;
+    color:#fff;
+}
+
+/* ===========================
+   Navbar
+=========================== */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 70px;
+    background:#111;
+    border-bottom:1px solid #222;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+}
+
+.logo i{
+    color:#ff3b5c;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:35px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#ff3b5c;
+}
+
+/* ===========================
+   Container
+=========================== */
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:40px 0;
+}
+
+/* ==========================
+   Welcome Section
+========================== */
+
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:40px;
+
+    background:#171717;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    margin-bottom:40px;
+}
+
+.welcome > div:first-child{
+    flex:1;
+}
+/* ==========================
+   Buttons
+========================== */
+
+.button-group{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    align-items:center;
+    gap:15px;
+    flex:1;
+}
+
+.add-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:14px 25px;
+
+    min-width:170px;
+
+    background:#ff3b5c;
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:40px;
+
+    font-size:17px;
+    font-weight:600;
+
+    white-space:nowrap;
+
+    transition:.3s;
+}
+.add-btn i{
+    margin-right:8px;
+}
+
+.add-btn:hover{
+    background:white;
+    color:black;
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-bottom:35px;
+}
+
+.card{
+    background:#171717;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    border:1px solid #222;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#ff3b5c;
+}
+
+.card i{
+    font-size:45px;
+    color:#ff3b5c;
+    margin-bottom:20px;
+}
+
+.card h2{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#bbb;
+    font-size:18px;
+}
+
+/* ===========================
+   Goal Progress
+=========================== */
+
+.progress-box{
+    background:#171717;
+    border-radius:20px;
+    padding:35px;
+    margin-bottom:35px;
+}
+
+.progress-box h2{
+    margin-bottom:30px;
+}
+
+.goal{
+    margin-bottom:30px;
+}
+
+.goal h3{
+    margin-bottom:10px;
+}
+
+.goal p{
+    color:#bbb;
+    margin-top:8px;
+}
+
+progress{
+    width:100%;
+    height:22px;
+    appearance:none;
+    -webkit-appearance:none;
+}
+
+progress::-webkit-progress-bar{
+    background:#2d2d2d;
+    border-radius:30px;
+}
+
+progress::-webkit-progress-value{
+    background:#ff3b5c;
+    border-radius:30px;
+}
+
+progress::-moz-progress-bar{
+    background:#ff3b5c;
+}
+
+/* ===========================
+   Chart
+=========================== */
+
+.chart-box{
+    background:#171717;
+    border-radius:20px;
+    padding:35px;
+    margin-bottom:35px;
+}
+
+.chart-box h2{
+    margin-bottom:25px;
+}
+
+#fitnessChart{
+    width:100% !important;
+    height:420px !important;
+}
+
+/* ===========================
+   Table
+=========================== */
+
+.table-box{
+    background:#171717;
+    border-radius:20px;
+    padding:30px;
+    overflow-x:auto;
+}
+
+.table-box h2{
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#ff3b5c;
+    padding:16px;
+}
+
+table td{
+    padding:16px;
+    border-bottom:1px solid #2b2b2b;
+    text-align:center;
+}
+
+table tr:hover{
+    background:#202020;
+}
+
+.edit{
+    color:#ffc107;
+    font-size:20px;
+}
+
+.delete{
+    color:#ff4444;
+    font-size:20px;
+}
+
+.edit:hover,
+.delete:hover{
+    transform:scale(1.2);
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+footer{
+    text-align:center;
+    padding:35px;
+    color:#999;
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#ff3b5c;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111;
+}
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media(max-width:1000px){
+
+.welcome{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.button-group{
+    width:100%;
+    grid-template-columns:1fr;
+}
+
+}

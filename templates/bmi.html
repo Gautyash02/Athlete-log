@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BMI Calculator</title>
+
+<link rel="stylesheet" href="{% static 'css/bmi.css' %}">
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>BMI Calculator</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="number"
+name="height"
+placeholder="Height (cm)"
+required>
+
+<input type="number"
+name="weight"
+placeholder="Weight (kg)"
+required>
+
+<button type="submit">
+Calculate BMI
+</button>
+
+</form>
+
+{% if bmi %}
+
+<h2>Your BMI: {{ bmi }}</h2>
+
+<h3>{{ category }}</h3>
+
+{% endif %}
+
+<a href="{% url 'dashboard' %}">
+← Back to Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

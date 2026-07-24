@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0d0d0d;
+    color:white;
+}
+
+/* Navbar */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:#111;
+    border-bottom:1px solid #222;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+}
+
+.logo i{
+    color:#ff3b5c;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#ff3b5c;
+}
+
+/* Container */
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+}
+
+.container h1{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:40px;
+}
+
+/* Calendar */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#171717;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+th{
+    background:#ff3b5c;
+    padding:18px;
+    font-size:18px;
+}
+
+td{
+    width:14.2%;
+    height:90px;
+    border:1px solid #222;
+    text-align:center;
+    vertical-align:middle;
+    font-size:20px;
+    transition:.3s;
+}
+
+td:hover{
+    background:#222;
+}
+
+/* Workout Day */
+
+.done{
+    background:#00c853;
+    color:white;
+    font-weight:600;
+}
+
+.done:hover{
+    background:#00a843;
+}
+
+/* Button */
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    background:#ff3b5c;
+    color:white;
+    text-decoration:none;
+    padding:15px 35px;
+    border-radius:50px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:white;
+    color:black;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+    padding:20px;
+}
+
+nav ul{
+    margin-top:15px;
+}
+
+table{
+    font-size:14px;
+}
+
+td{
+    height:70px;
+}
+
+.container h1{
+    font-size:30px;
+}
+
+}

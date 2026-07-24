@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | AthleteLog</title>
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-dumbbell"></i>
+
+            <h1>AthleteLog</h1>
+
+        </div>
+
+        <h2>Welcome Back</h2>
+
+        <p>Login to continue your fitness journey 💪</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                {{ form.username }}
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                {{ form.password }}
+
+            </div>
+
+            <button type="submit">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Login
+
+            </button>
+
+        </form>
+
+        <div class="bottom-text">
+
+            Don't have an account?
+
+            <a href="{% url 'register' %}">Register</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

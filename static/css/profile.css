@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    min-height:100vh;
+}
+
+/* Navbar */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:#111;
+    border-bottom:1px solid #222;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+}
+
+.logo i{
+    color:#ff3b5c;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:35px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#ff3b5c;
+}
+
+/* Profile */
+
+.profile-box{
+    width:550px;
+    margin:60px auto;
+    background:#1b1b1b;
+    padding:45px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+    text-align:center;
+}
+
+.profile-box h1{
+    margin-bottom:30px;
+    font-size:40px;
+}
+
+.profile-img{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid #ff3b5c;
+    margin-bottom:30px;
+}
+
+.profile-box p{
+    color:#bbb;
+    margin-bottom:25px;
+}
+
+/* Form */
+
+.input-box{
+    margin-bottom:22px;
+    text-align:left;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:8px;
+    font-size:17px;
+    font-weight:600;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2b2b2b;
+    color:white;
+    font-size:16px;
+}
+
+.input-box input:focus{
+    outline:none;
+    border:2px solid #ff3b5c;
+}
+
+input[type=file]{
+    background:none;
+    padding:0;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:50px;
+    background:#ff3b5c;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    margin-top:15px;
+}
+
+button:hover{
+    background:white;
+    color:black;
+}
+
+/* Responsive */
+
+@media(max-width:700px){
+
+    nav{
+        flex-direction:column;
+        padding:20px;
+    }
+
+    nav ul{
+        margin-top:15px;
+    }
+
+    .profile-box{
+        width:95%;
+        padding:30px;
+    }
+
+    .profile-img{
+        width:140px;
+        height:140px;
+    }
+
+    .profile-box h1{
+        font-size:32px;
+    }
+
+}

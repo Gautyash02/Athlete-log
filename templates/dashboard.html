@@ -1,0 +1,584 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AthleteLog Dashboard</title>
+
+    <!-- Google Fonts (Fixed: Moved out of style tags and turned into proper HTML links) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Core Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Embedded CSS Configurations -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0d0d0d;
+            color: #fff;
+        }
+
+        /* ===========================
+           Navbar
+        =========================== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 70px;
+            background: #111;
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #ff3b5c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 35px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff3b5c;
+        }
+
+        /* ===========================
+           Container
+        =========================== */
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        /* ==========================
+           Welcome Section
+        ========================== */
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            background: #171717;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .welcome-left {
+            flex: 2;
+        }
+
+        .welcome-left h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-left p {
+            color: #bbb;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* ==========================
+           Buttons / Action Group
+        ========================== */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+            flex: 3;
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 25px;
+            min-width: 140px;
+            background: #ff3b5c;
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: .3s;
+        }
+
+        .add-btn i {
+            margin-right: 8px;
+        }
+
+        .add-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* ===========================
+           Cards Grid
+        =========================== */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: #171717;
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            border: 1px solid #222;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #ff3b5c;
+        }
+
+        .card i {
+            font-size: 45px;
+            color: #ff3b5c;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #bbb;
+            font-size: 18px;
+        }
+
+        /* ===========================
+           Goal Progress Bars
+        =========================== */
+        .progress-box {
+            background: #171717;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 35px;
+        }
+
+        .progress-box h2 {
+            margin-bottom: 30px;
+        }
+
+        .goal {
+            margin-bottom: 30px;
+        }
+
+        .goal h3 {
+            margin-bottom: 10px;
+        }
+
+        .goal p {
+            color: #bbb;
+            margin-top: 8px;
+        }
+
+        progress {
+            width: 100%;
+            height: 22px;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        progress::-webkit-progress-bar {
+            background: #2d2d2d;
+            border-radius: 30px;
+        }
+
+        progress::-webkit-progress-value {
+            background: #ff3b5c;
+            border-radius: 30px;
+        }
+
+        progress::-moz-progress-bar {
+            background: #ff3b5c;
+        }
+
+        /* ===========================
+           Chart Container
+        =========================== */
+        .chart-box {
+            background: #171717;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 35px;
+        }
+
+        .chart-box h2 {
+            margin-bottom: 25px;
+        }
+
+        #fitnessChart {
+            width: 100% !important;
+            height: 420px !important;
+        }
+
+        /* ===========================
+           Data Table
+        =========================== */
+        .table-box {
+            background: #171717;
+            border-radius: 20px;
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        .table-box h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th {
+            background: #ff3b5c;
+            padding: 16px;
+        }
+
+        table td {
+            padding: 16px;
+            border-bottom: 1px solid #2b2b2b;
+            text-align: center;
+        }
+
+        table tr:hover {
+            background: #202020;
+        }
+
+        .edit {
+            color: #ffc107;
+            font-size: 20px;
+        }
+
+        .delete {
+            color: #ff4444;
+            font-size: 20px;
+        }
+
+        .edit:hover,
+        .delete:hover {
+            transform: scale(1.2);
+        }
+
+        /* ===========================
+           Footer
+        =========================== */
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #999;
+        }
+
+        /* ===========================
+           Scrollbar Customization
+        =========================== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ff3b5c;
+            border-radius: 20px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        /* ===========================
+           Responsive Media Queries
+        =========================== */
+        @media(max-width: 1024px) {
+            nav {
+                padding: 20px 30px;
+            }
+            
+            .welcome {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                gap: 25px;
+            }
+
+            .button-group {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .add-btn {
+                flex: 1 1 180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <i class="fa-solid fa-dumbbell"></i>
+        AthleteLog
+    </div>
+
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'profile' %}">Profile</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- ================= Welcome Section ================= -->
+    <section class="welcome">
+        <div class="welcome-left">
+            <h1>Welcome {{ request.user.username }} 👋</h1>
+            <p>
+                Track your fitness journey every day.
+                Stay consistent and achieve your goals.
+            </p>
+        </div>
+
+        <div class="welcome-right button-group">
+            <a href="{% url 'add_log' %}" class="add-btn">
+                <i class="fa-solid fa-plus"></i>
+                Add Log
+            </a>
+
+            <a href="{% url 'calendar' %}" class="add-btn">
+                <i class="fa-solid fa-calendar-days"></i>
+                Calendar
+            </a>
+
+            <a href="{% url 'bmi' %}" class="add-btn">
+                <i class="fa-solid fa-calculator"></i>
+                BMI
+            </a>
+
+            <a href="{% url 'download_report' %}" class="add-btn">
+                <i class="fa-solid fa-file-pdf"></i>
+                PDF Report
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= Dashboard Cards ================= -->
+    <section class="cards">
+        <div class="card">
+            <i class="fa-solid fa-book"></i>
+            <h2>{{ total_logs }}</h2>
+            <p>Total Logs</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-bed"></i>
+            <h2>{{ avg_sleep }}</h2>
+            <p>Average Sleep</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-fire"></i>
+            <h2>{{ avg_calories }}</h2>
+            <p>Calories</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-glass-water"></i>
+            <h2>{{ avg_water }}</h2>
+            <p>Water Intake</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-dumbbell"></i>
+            <h2>{{ total_logs }}</h2>
+            <p>Workout Sessions</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+            <h2>{{ streak }}</h2>
+            <p>Workout Streak</p>
+        </div>
+    </section>
+
+    <!-- ================= Today's Goal ================= -->
+    <section class="progress-box">
+        <h2>Today's Goal Progress</h2>
+
+        <div class="goal">
+            <h3>😴 Sleep</h3>
+            <progress value="{{ today_sleep }}" max="{{ sleep_goal }}"></progress>
+            <p>{{ today_sleep }} / {{ sleep_goal }} Hours</p>
+        </div>
+
+        <div class="goal">
+            <h3>🔥 Calories</h3>
+            <progress value="{{ today_calories }}" max="{{ calorie_goal }}"></progress>
+            <p>{{ today_calories }} / {{ calorie_goal }} kcal</p>
+        </div>
+
+        <div class="goal">
+            <h3>💧 Water</h3>
+            <progress value="{{ today_water }}" max="{{ water_goal }}"></progress>
+            <p>{{ today_water }} / {{ water_goal }} L</p>
+        </div>
+    </section>
+
+    <!-- ================= Fitness Chart ================= -->
+    <section class="chart-box">
+        <h2>Fitness Progress</h2>
+        <canvas id="fitnessChart"></canvas>
+    </section>
+
+    <!-- ================= Daily Logs ================= -->
+    <section class="table-box">
+        <h2>Daily Fitness Logs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Weight</th>
+                    <th>Sleep</th>
+                    <th>Calories</th>
+                    <th>Water</th>
+                    <th>Food</th>
+                    <th>Workout</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for log in logs %}
+                <tr>
+                    <td>{{ log.date }}</td>
+                    <td>{{ log.weight }} kg</td>
+                    <td>{{ log.sleep_hours }} hrs</td>
+                    <td>{{ log.calories }} kcal</td>
+                    <td>{{ log.water }} L</td>
+                    <td>{{ log.food_intake }}</td>
+                    <td>{{ log.workout_plan }}</td>
+                    <td>
+                        <a href="{% url 'edit_log' log.id %}" class="edit">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'delete_log' log.id %}" class="delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="9">No Logs Available</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<footer>
+    © 2026 AthleteLog | Fitness Tracker 💪
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById("fitnessChart");
+new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: {{ labels|safe }},
+        datasets: [
+        {
+            label: "Sleep Hours",
+            data: {{ sleep|safe }},
+            borderColor: "#ff3b5c",
+            backgroundColor: "rgba(255,59,92,0.2)",
+            fill: true,
+            tension: .4,
+            borderWidth: 3
+        },
+        {
+            label: "Weight",
+            data: {{ weight|safe }},
+            borderColor: "#00d084",
+            backgroundColor: "rgba(0,208,132,.2)",
+            fill: true,
+            tension: .4,
+            borderWidth: 3
+        }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: {
+                    color: "white",
+                    font: { size: 15 }
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: "white" },
+                grid: { color: "#333" }
+            },
+            y: {
+                ticks: { color: "white" },
+                grid: { color: "#333" }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#111111;
+    color:#fff;
+}
+
+/* NAVBAR */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:#111111;
+    border-bottom:1px solid #222;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#fff;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:35px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#ff4d6d;
+}
+
+/* HERO */
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:90px 8%;
+    min-height:85vh;
+}
+
+.hero-text{
+    width:50%;
+}
+
+.hero-text h1{
+    font-size:70px;
+    line-height:1.2;
+}
+
+.hero-text span{
+    color:#ff4d6d;
+}
+
+.hero-text p{
+    margin-top:25px;
+    color:#cfcfcf;
+    font-size:20px;
+    line-height:35px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:40px;
+    background:#ff4d6d;
+    color:white;
+    padding:18px 45px;
+    border-radius:50px;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:600;
+    transition:.4s;
+}
+
+.btn:hover{
+    background:white;
+    color:black;
+    transform:translateY(-5px);
+}
+
+.hero-image{
+    width:45%;
+    text-align:center;
+}
+
+.hero-image img{
+    width:90%;
+    filter:drop-shadow(0 20px 40px rgba(255,77,109,.5));
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    padding:80px;
+}
+
+.card{
+    background:#1b1b1b;
+    padding:40px;
+    border-radius:20px;
+    transition:.4s;
+    border:1px solid #333;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#ff4d6d;
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#ff4d6d;
+}
+
+.card p{
+    color:#cfcfcf;
+    line-height:28px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-text{
+    width:100%;
+}
+
+.hero-image{
+    width:100%;
+    margin-top:40px;
+}
+
+.hero-text h1{
+    font-size:45px;
+}
+
+.features{
+    grid-template-columns:1fr;
+}
+
+nav{
+    flex-direction:column;
+}
+
+nav ul{
+    margin-top:20px;
+}
+
+}

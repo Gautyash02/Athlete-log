@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Daily Log | AthleteLog</title>
+
+    <link rel="stylesheet" href="{% static 'css/add_log.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        <i class="fa-solid fa-dumbbell"></i>
+        AthleteLog
+    </div>
+
+    <ul>
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'profile' %}">Profile</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+    </ul>
+
+</nav>
+
+<div class="container">
+
+    <div class="form-box">
+
+        <h1>
+            <i class="fa-solid fa-plus"></i>
+            Add Daily Fitness Log
+        </h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>Sleep Hours</label>
+                {{ form.sleep_hours }}
+            </div>
+
+            <div class="input-group">
+                <label>Weight (kg)</label>
+                {{ form.weight }}
+            </div>
+
+            <div class="input-group">
+                <label>Calories Consumed</label>
+                {{ form.calories }}
+            </div>
+
+            <div class="input-group">
+                <label>Water Intake (Liters)</label>
+                {{ form.water }}
+            </div>
+
+            <div class="input-group">
+                <label>Food Intake</label>
+                {{ form.food_intake }}
+            </div>
+
+            <div class="input-group">
+                <label>Workout Plan</label>
+                {{ form.workout_plan }}
+            </div>
+
+            <button type="submit" class="btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Daily Log
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+
+    © 2026 AthleteLog • Stay Strong • Stay Healthy 💪
+
+</footer>
+
+</body>
+
+</html>

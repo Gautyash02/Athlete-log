@@ -1,0 +1,108 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.login-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    width:420px;
+    background:#1b1b1b;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+    text-align:center;
+}
+
+.logo{
+    color:#ff3b5c;
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.logo h1{
+    color:white;
+    margin-top:10px;
+}
+
+h2{
+    margin-bottom:8px;
+}
+
+p{
+    color:#bdbdbd;
+    margin-bottom:25px;
+}
+
+.input-group{
+    text-align:left;
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#2d2d2d;
+    color:white;
+    font-size:16px;
+}
+
+.input-group input:focus{
+    outline:none;
+    border:2px solid #ff3b5c;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#ff3b5c;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ff2348;
+}
+
+.bottom-text{
+    margin-top:20px;
+    color:#bdbdbd;
+}
+
+.bottom-text a{
+    color:#ff3b5c;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.bottom-text a:hover{
+    text-decoration:underline;
+}

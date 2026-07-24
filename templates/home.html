@@ -1,0 +1,127 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Athlete Log</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+<i class="fa-solid fa-dumbbell"></i> AthleteLog
+
+</div>
+
+<ul>
+
+<li><a href="{% url 'home' %}">Home</a></li>
+
+<li><a href="{% url 'register' %}">Register</a></li>
+
+<li><a href="{% url 'login' %}">Login</a></li>
+
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+
+BE THE
+
+<span>STRONGEST</span>
+
+VERSION OF YOU
+
+</h1>
+
+<p>
+
+Track your workouts, meals, sleep and performance with a modern athlete dashboard.
+
+Stay consistent.
+
+Stay disciplined.
+
+Become unstoppable.
+
+</p>
+
+<a href="{% url 'register' %}" class="btn">
+
+Start Tracking
+
+</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800" alt="Athlete">
+
+</div>
+
+</section>
+
+<section class="features">
+
+<div class="card">
+
+<h2>🏋 Workout Tracking</h2>
+
+<p>
+
+Save every workout and monitor your daily progress.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🍎 Nutrition</h2>
+
+<p>
+
+Track meals and build healthier eating habits.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>😴 Sleep Analysis</h2>
+
+<p>
+
+Monitor sleep hours to improve recovery and performance.
+
+</p>
+
+</div>
+
+</section>
+
+</body>
+
+</html>
